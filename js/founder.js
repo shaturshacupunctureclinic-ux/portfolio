@@ -49,6 +49,16 @@ const FOUNDER = {
   }
   withFallback($("#portrait"), "portrait__fallback", "NR");
   withFallback($("#venture-heal .venture__media img"), "media__fallback", "Shatursh");
+  withFallback($("#heroLogoHeal"), "media__fallback", "Shatursh");
+
+  // --- scroll progress bar
+  const bar = $("#progress");
+  const onProgress = () => {
+    const h = document.documentElement;
+    bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+  };
+  onProgress();
+  window.addEventListener("scroll", onProgress, { passive: true });
 
   // --- nav
   const nav = $("#nav"), burger = $("#burger"), links = $("#navLinks");

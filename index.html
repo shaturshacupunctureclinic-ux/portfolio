@@ -11,8 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="css/founder.css" />
+  <link rel="stylesheet" href="css/polish.css" />
 </head>
 <body>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -34,6 +37,9 @@
       <div class="hero__world hero__world--heal" data-world="heal" tabindex="0">
         <div class="hero__bg"></div>
         <div class="hero__inner">
+          <div class="hero__logo hero__logo--heal">
+            <img id="heroLogoHeal" src="https://vzskwrybmhzbshmlosbs.supabase.co/storage/v1/object/public/shaturshacupunctureclinic/Shaturshlogo.png" alt="Shatursh Healthcare Centre logo" loading="eager" />
+          </div>
           <span class="chip"><i class="fa-solid fa-leaf"></i> World 01 · Healing</span>
           <h2>Shatursh<br />Healthcare Centre</h2>
           <p>Natural, holistic acupuncture care across Erode &amp; Tiruppur.</p>
@@ -44,6 +50,9 @@
       <div class="hero__world hero__world--pet" data-world="pet" tabindex="0">
         <div class="hero__bg"></div>
         <div class="hero__inner">
+          <div class="hero__logo hero__logo--pet">
+            <img src="images/nk-pet-paradise-logo.jpg" alt="NK Pet Paradise and Aquarium logo" loading="eager" />
+          </div>
           <span class="chip"><i class="fa-solid fa-paw"></i> World 02 · Companions</span>
           <h2>NK Pet Paradise<br />&amp; Aquarium</h2>
           <p>Birds, pets and aquatic life — a happy home for every companion.</p>
@@ -62,6 +71,14 @@
         <a href="#scrollTarget" class="scroll-cue" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
       </div>
     </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Acupuncture</span><i class="fa-solid fa-leaf"></i><span>Pain Relief</span><i class="fa-solid fa-leaf"></i><span>Rehabilitation</span><i class="fa-solid fa-leaf"></i><span>Parrots &amp; Birds</span><i class="fa-solid fa-paw"></i><span>Aquarium</span><i class="fa-solid fa-paw"></i><span>Companion Pets</span><i class="fa-solid fa-paw"></i>
+        <span>Acupuncture</span><i class="fa-solid fa-leaf"></i><span>Pain Relief</span><i class="fa-solid fa-leaf"></i><span>Rehabilitation</span><i class="fa-solid fa-leaf"></i><span>Parrots &amp; Birds</span><i class="fa-solid fa-paw"></i><span>Aquarium</span><i class="fa-solid fa-paw"></i><span>Companion Pets</span><i class="fa-solid fa-paw"></i>
+      </div>
+    </div>
 
     <!-- STORY -->
     <section class="section story" id="story">
