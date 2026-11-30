@@ -1,28 +1,28 @@
 /* ============================================================
    Founder page — "Two Worlds" design
-   Healing (ocean/teal) meets Companions (jungle green/gold).
+   Healing (royal sapphire) meets Companions (royal amethyst/gold).
    Colours are tokens in :root; change them there.
    ============================================================ */
 :root {
-  --ocean-deep: #04293a;
-  --ocean: #0a6fa8;
-  --teal: #13a3b8;
-  --aqua: #4cc9dc;
-  --jungle: #0f3d1e;
-  --leaf: #2f9e44;
+  --ocean-deep: #0b1437;
+  --ocean: #1f3fa8;
+  --teal: #3b63d9;
+  --aqua: #9db4ff;
+  --jungle: #3a1170;
+  --leaf: #7b3fd0;
   --gold: #e0a63a;
   --gold-soft: #fbf1d8;
 
   --bg: #fbf9f4;
   --surface: #ffffff;
-  --ink: #0c2230;
-  --ink-2: #3b5567;
-  --line: rgba(4, 41, 58, 0.12);
+  --ink: #0f1530;
+  --ink-2: #474d70;
+  --line: rgba(11, 20, 55, 0.12);
 
   --font-head: "Fraunces", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
   --radius: 20px;
-  --shadow: 0 12px 34px rgba(4, 41, 58, 0.1);
+  --shadow: 0 12px 34px rgba(11, 20, 55, 0.1);
   --nav-h: 68px;
 }
 
@@ -67,7 +67,7 @@ p { margin: 0 0 1em; }
   display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 4vw, 44px);
   color: #fff; transition: background 0.3s, box-shadow 0.3s;
 }
-.nav.is-solid { background: rgba(4, 41, 58, 0.92); backdrop-filter: blur(10px); box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18); }
+.nav.is-solid { background: rgba(11, 20, 55, 0.92); backdrop-filter: blur(10px); box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18); }
 .nav__brand { font-family: var(--font-head); font-size: 1.25rem; font-weight: 600; }
 .nav__brand b { color: var(--gold); }
 .nav__links { display: flex; align-items: center; gap: 26px; font-size: 0.92rem; }
@@ -91,15 +91,15 @@ p { margin: 0 0 1em; }
 .hero__world:hover .hero__bg { transform: scale(1.05); }
 .hero__world--heal .hero__bg {
   background:
-    radial-gradient(circle at 20% 25%, rgba(76, 201, 220, 0.35), transparent 45%),
-    radial-gradient(circle at 80% 85%, rgba(19, 163, 184, 0.3), transparent 50%),
-    linear-gradient(160deg, #04293a 0%, #075a80 60%, #0d8aa3 100%);
+    radial-gradient(circle at 20% 25%, rgba(157, 180, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(59, 99, 217, 0.3), transparent 50%),
+    linear-gradient(160deg, #0b1437 0%, #1a2f86 60%, #3558c9 100%);
 }
 .hero__world--pet .hero__bg {
   background:
     radial-gradient(circle at 80% 22%, rgba(224, 166, 58, 0.38), transparent 45%),
-    radial-gradient(circle at 15% 85%, rgba(47, 158, 68, 0.4), transparent 50%),
-    linear-gradient(200deg, #0a2a14 0%, #14532d 60%, #2f7d3a 100%);
+    radial-gradient(circle at 15% 85%, rgba(123, 63, 208, 0.4), transparent 50%),
+    linear-gradient(200deg, #1a0a35 0%, #3d1580 60%, #6a32b8 100%);
 }
 /* soft decorative rings */
 .hero__bg::before, .hero__bg::after {
@@ -131,7 +131,7 @@ p { margin: 0 0 1em; }
   background: conic-gradient(from 0deg, var(--aqua), var(--gold), var(--leaf), var(--aqua));
   animation: spin 14s linear infinite; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
-.portrait img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; background: #0b3248; animation: spin 14s linear infinite reverse; }
+.portrait img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; background: #101d52; animation: spin 14s linear infinite reverse; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .hero__core h1 { font-size: clamp(2.2rem, 5.5vw, 3.9rem); font-weight: 800; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4); }
 .hero__role { margin: 10px 0 6px; font-weight: 600; color: var(--gold); font-size: 1.05rem; min-height: 1.7em; }
@@ -145,7 +145,7 @@ p { margin: 0 0 1em; }
 @keyframes bob { 50% { transform: translateY(7px); } }
 
 .portrait__fallback, .media__fallback { display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; }
-.portrait__fallback { width: 100%; height: 100%; border-radius: 50%; background: #0b3248; font-size: 3rem; color: var(--gold); animation: spin 14s linear infinite reverse; }
+.portrait__fallback { width: 100%; height: 100%; border-radius: 50%; background: #101d52; font-size: 3rem; color: var(--gold); animation: spin 14s linear infinite reverse; }
 .media__fallback { font-size: 2rem; color: var(--ocean-deep); }
 
 /* ---------- story ---------- */
@@ -163,7 +163,7 @@ blockquote {
 .num__l { font-size: 0.85rem; opacity: 0.8; }
 
 /* ---------- ventures ---------- */
-.ventures { background: linear-gradient(180deg, var(--bg), #eef6f4); }
+.ventures { background: linear-gradient(180deg, var(--bg), #f1effb); }
 .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 34px 0 34px; }
 .tab {
   display: inline-flex; gap: 10px; align-items: center; padding: 13px 26px; border-radius: 999px; cursor: pointer;
@@ -179,7 +179,7 @@ blockquote {
 .venture[hidden] { display: none; }
 @keyframes pop { from { opacity: 0; transform: translateY(14px); } }
 .venture__media { border-radius: var(--radius); display: grid; place-items: center; padding: 24px; min-height: 280px; }
-.venture--heal .venture__media { background: linear-gradient(145deg, #e6f4f8, #cfe9f1); }
+.venture--heal .venture__media { background: linear-gradient(145deg, #e8ecfb, #d3dcf7); }
 .venture--pet .venture__media { background: #fff; border: 1px solid var(--line); }
 .venture__media img { max-height: 340px; width: auto; object-fit: contain; }
 .badge { display: inline-block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
@@ -206,7 +206,7 @@ blockquote {
 .timeline p { color: var(--ink-2); margin: 0; }
 
 /* ---------- credentials ---------- */
-.creds { background: var(--gradient, linear-gradient(160deg, #04293a, #06202e)); }
+.creds { background: var(--gradient, linear-gradient(160deg, #0b1437, #070d28)); }
 .cred-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
 .cred {
   text-align: center; padding: 30px 18px; border-radius: var(--radius); color: #fff;
@@ -232,12 +232,12 @@ blockquote {
 .c-card span { font-size: 0.85rem; color: var(--ink-2); }
 
 /* ---------- footer / fab ---------- */
-.footer { background: #04202e; color: rgba(255, 255, 255, 0.75); text-align: center; padding: 34px 20px; font-size: 0.9rem; }
+.footer { background: #080f2c; color: rgba(255, 255, 255, 0.75); text-align: center; padding: 34px 20px; font-size: 0.9rem; }
 .footer p { margin: 4px 0; }
 .footer a:hover { color: var(--gold); }
 .fab {
   position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 50%;
-  display: grid; place-items: center; background: #25d366; color: #fff; font-size: 1.7rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: grid; place-items: center; background: #d9a93b; color: #fff; font-size: 1.7rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 /* ---------- reveal ---------- */
@@ -254,7 +254,7 @@ blockquote {
   .nav { background: var(--ocean-deep); }
   .nav__burger { display: block; }
   .nav__links {
-    position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(4, 41, 58, 0.97);
+    position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(11, 20, 55, 0.97);
     max-height: 0; overflow: hidden; transition: max-height 0.35s;
   }
   .nav__links.is-open { max-height: 380px; }

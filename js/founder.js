@@ -12,10 +12,10 @@ const FOUNDER = {
     heal: "Hello Dr. Nithin! I would like to book an appointment at Shatursh Healthcare Centre.",
     pet: "Hello! I would like to know more about NK Pet Paradise & Aquarium.",
   },
-  // TODO: add the pet shop's Instagram link when available.
   instagram: {
-    heal: "https://www.instagram.com/dr_nithin_acu?igsh=MWUwZWRmMTFuNHpiNQ==",
-    pet: "https://www.instagram.com/dr_nithin_acu?igsh=MWUwZWRmMTFuNHpiNQ==",
+    heal: "https://www.instagram.com/dr_nithin_acu?igsh=MWUwZWRmMTFuNHpiNQ%3D",
+    pet: "https://www.instagram.com/nk_pets_paradise?lqvp=MTVzYmFjcmkxYjB2cA==",
+    personal: "https://www.instagram.com/nithin_daalu?avpt=amtlMnVkaXZ1dnRh",
   },
   // TODO: full URL of the live clinic website. Links are hidden while empty.
   clinicUrl: "",
@@ -36,6 +36,10 @@ const FOUNDER = {
     if (FOUNDER.clinicUrl) { a.href = FOUNDER.clinicUrl; a.target = "_blank"; a.rel = "noopener"; }
     else a.hidden = true;
   });
+  $$("[data-tel]").forEach((a) => (a.href = "tel:" + FOUNDER.phone.replace(/[^+\d]/g, "")));
+  $$("[data-mail]").forEach((a) => (a.href = `mailto:${FOUNDER.email}`));
+  $$("[data-mailtext]").forEach((s) => (s.textContent = FOUNDER.email));
+  $$("[data-phone]").forEach((s) => (s.textContent = FOUNDER.phone));
   $("#mailCard").href = `mailto:${FOUNDER.email}`;
   $("#mailText").textContent = FOUNDER.email;
   $("#phoneText").textContent = FOUNDER.phone;
@@ -50,6 +54,7 @@ const FOUNDER = {
   withFallback($("#portrait"), "portrait__fallback", "NR");
   withFallback($("#venture-heal .venture__media img"), "media__fallback", "Shatursh");
   withFallback($("#heroLogoHeal"), "media__fallback", "Shatursh");
+  withFallback($(".flogo img"), "media__fallback", "Shatursh");
 
   // --- scroll progress bar
   const bar = $("#progress");
@@ -72,6 +77,19 @@ const FOUNDER = {
   links.addEventListener("click", (e) => {
     if (e.target.tagName === "A") { links.classList.remove("is-open"); burger.setAttribute("aria-expanded", false); }
   });
+
+  // mobile: close the menu on outside tap or Escape
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target)) { links.classList.remove("is-open"); burger.setAttribute("aria-expanded", false); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { links.classList.remove("is-open"); burger.setAttribute("aria-expanded", false); }
+  });
+
+  // staggered reveal for sibling cards
+  $$(".numbers__row, .cred-grid, .connect__grid, .timeline").forEach((g) =>
+    [...g.children].forEach((c, i) => c.style.setProperty("--d", i * 90 + "ms"))
+  );
 
   // --- hero worlds: hover/focus expands one side; tap on touch
   const hero = $(".hero");
@@ -109,6 +127,7 @@ const FOUNDER = {
     });
   }
   $$(".tab").forEach((t) => t.addEventListener("click", () => showVenture(t.dataset.tab)));
+  $$("a[data-venture]").forEach((a) => a.addEventListener("click", () => showVenture(a.dataset.venture)));
   $$('.hero a[href^="#venture-"]').forEach((a) =>
     a.addEventListener("click", () => showVenture(a.getAttribute("href").replace("#venture-", "")))
   );

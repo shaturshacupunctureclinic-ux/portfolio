@@ -1,0 +1,177 @@
+/* ============================================================
+   Royal layer — sapphire, amethyst & gold. Loaded last.
+   Also holds the extra animations and the mobile configuration.
+   ============================================================ */
+:root {
+  --royal-gold: linear-gradient(135deg, #f7dd91 0%, #d9a93b 50%, #b8821c 100%);
+  --royal-heal: linear-gradient(135deg, #0b1437, #1f3fa8);
+  --royal-pet: linear-gradient(135deg, #2a0d52, #7b3fd0);
+  --font-royal: "Cinzel", "Fraunces", Georgia, serif;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { overflow-x: hidden; }
+
+/* ---------- royal typography ---------- */
+.nav__brand { font-family: var(--font-royal); letter-spacing: 0.06em; font-weight: 700; }
+.nav__brand b { background: var(--royal-gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.eyebrow, .chip, .badge, .num__l { font-family: var(--font-royal); }
+.eyebrow { letter-spacing: 0.22em; color: var(--ocean); }
+.eyebrow.on-dark { color: #f2d68a; }
+.chip { letter-spacing: 0.14em; }
+.hero__role { font-family: var(--font-royal); letter-spacing: 0.08em; }
+
+/* gold ornament under centered headings */
+.display.center::after {
+  content: ""; display: block; width: 120px; height: 14px; margin: 18px auto 0;
+  background:
+    linear-gradient(90deg, transparent, #d9a93b 40%, #d9a93b 60%, transparent) center / 100% 1.5px no-repeat,
+    radial-gradient(circle, #d9a93b 0 4px, transparent 5px) center / 14px 14px no-repeat;
+  -webkit-text-fill-color: initial;
+}
+
+/* ---------- hero ---------- */
+.hero__world--heal .hero__bg {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(157, 180, 255, 0.3), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(59, 99, 217, 0.35), transparent 50%),
+    linear-gradient(160deg, #070d28 0%, #14257a 60%, #2b4fc2 100%);
+}
+.hero__world--pet .hero__bg {
+  background:
+    radial-gradient(circle at 80% 22%, rgba(224, 166, 58, 0.35), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(123, 63, 208, 0.45), transparent 50%),
+    linear-gradient(200deg, #14072b 0%, #3a1170 60%, #6a32b8 100%);
+}
+.portrait { background: conic-gradient(from 0deg, #f7dd91, #9db4ff, #b58cf0, #d9a93b, #f7dd91); }
+.hero__logo { border-color: #f2d68a; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42), 0 0 0 8px rgba(217, 169, 59, 0.16); }
+.hero__world:hover .hero__logo { box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), 0 0 0 10px rgba(217, 169, 59, 0.28); }
+.hero__core h1 { font-family: var(--font-royal); letter-spacing: 0.03em; }
+
+/* twinkling gold stars (hero only) */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 12% 22%, #f7dd91, transparent),
+    radial-gradient(2px 2px at 30% 70%, #fff, transparent),
+    radial-gradient(3px 3px at 46% 14%, #f7dd91, transparent),
+    radial-gradient(2px 2px at 63% 80%, #fff, transparent),
+    radial-gradient(3px 3px at 78% 28%, #f7dd91, transparent),
+    radial-gradient(2px 2px at 90% 64%, #fff, transparent),
+    radial-gradient(2px 2px at 8% 88%, #f7dd91, transparent),
+    radial-gradient(2px 2px at 54% 52%, #fff, transparent);
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+
+/* ---------- marquee ---------- */
+.marquee { background: var(--royal-gold); color: #0b1437; border-color: rgba(11, 20, 55, 0.2); }
+.marquee__track { font-family: var(--font-royal); letter-spacing: 0.08em; }
+
+/* ---------- sections ---------- */
+.display { background: linear-gradient(120deg, #0b1437, #1f3fa8 60%, #4a1d8f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.display.on-dark { background: linear-gradient(120deg, #fff, #f2d68a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.story::before { background: radial-gradient(circle, rgba(123, 63, 208, 0.16), transparent 70%); }
+.story__text { border-color: rgba(217, 169, 59, 0.35); }
+blockquote { border-left-color: #d9a93b; background: linear-gradient(120deg, #fbf3dc, #fff9ea); }
+.numbers { background: radial-gradient(circle at 15% 0%, #1a2f86, transparent 55%), radial-gradient(circle at 90% 100%, #4a1d8f, transparent 55%), #0b1437; }
+.num { border-color: rgba(242, 214, 138, 0.3); }
+.num__v { font-family: var(--font-royal); background: var(--royal-gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+.venture { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #9db4ff, #d9a93b, #b58cf0) border-box; }
+.tab.is-active[data-tab="heal"], .btn--primary { background: var(--royal-heal); }
+.tab.is-active[data-tab="pet"], .venture--pet .btn--primary { background: var(--royal-pet); }
+.tab.is-active[data-tab="pet"] { box-shadow: 0 10px 26px rgba(123, 63, 208, 0.4); }
+.btn--primary { border: 1px solid rgba(217, 169, 59, 0.55); }
+
+.timeline::before { width: 3px; border-radius: 3px; background: linear-gradient(180deg, #3b63d9, #d9a93b, #7b3fd0, #d9a93b); background-size: 100% 300%; animation: flow 6s linear infinite; }
+@keyframes flow { to { background-position: 0 300%; } }
+.dot { background: var(--royal-heal); box-shadow: 0 0 0 6px rgba(217, 169, 59, 0.2), var(--shadow); }
+
+.creds { background: radial-gradient(circle at 80% 10%, rgba(123, 63, 208, 0.35), transparent 45%), radial-gradient(circle at 10% 90%, rgba(59, 99, 217, 0.3), transparent 45%), linear-gradient(160deg, #0b1437, #070d28); }
+.cred { overflow: hidden; }
+.cred::after {   /* gold shimmer sweep */
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(247, 221, 145, 0.22), transparent); transform: skewX(-18deg);
+  animation: sweep 5.5s ease-in-out infinite;
+}
+.cred:nth-child(2)::after { animation-delay: 0.7s; }
+.cred:nth-child(3)::after { animation-delay: 1.4s; }
+.cred:nth-child(4)::after { animation-delay: 2.1s; }
+@keyframes sweep { 0%, 55% { left: -80%; } 100% { left: 140%; } }
+.cred i { color: #f2d68a; background: rgba(217, 169, 59, 0.16); }
+.creds__foot i { color: #f2d68a; }
+
+.connect__box { background: linear-gradient(135deg, #fbf3dc, #ece8fa); border-color: rgba(217, 169, 59, 0.4); }
+.c-card:hover { border-color: #d9a93b; }
+.c-card i { color: var(--ocean); background: rgba(31, 63, 168, 0.1); }
+.c-card:nth-child(2) i { color: #7b3fd0; background: rgba(123, 63, 208, 0.12); }
+.c-card--ig i { color: #fff !important; background: linear-gradient(45deg, #1f3fa8, #7b3fd0 60%, #d9a93b) !important; }
+
+.footer { background: linear-gradient(160deg, #080f2c, #050a1f); border-top: 2px solid #d9a93b; }
+.fab { background: var(--royal-gold); color: #0b1437; }
+
+/* staggered reveal + slide variants (few sections only) */
+.reveal { transition: opacity 0.7s var(--d, 0ms), transform 0.7s var(--d, 0ms); }
+.numbers .reveal { transform: translateY(26px) scale(0.94); }
+.numbers .reveal.is-in { transform: none; }
+.timeline li.reveal:nth-child(odd) { transform: translateX(-34px); }
+.timeline li.reveal:nth-child(even) { transform: translateX(34px); }
+.timeline li.reveal.is-in { transform: none; }
+
+/* ---------- mobile quick-action bar ---------- */
+.mbar { display: none; }
+
+/* ---------- mobile configuration ---------- */
+@media (max-width: 720px) {
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .nav { padding-top: env(safe-area-inset-top); padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .nav.is-solid { top: calc(8px + env(safe-area-inset-top)); }
+  .nav__burger { width: 44px; height: 44px; }
+  .nav__links a { min-height: 48px; display: flex; align-items: center; }
+  .hero { padding-top: calc(var(--nav-h) + env(safe-area-inset-top)); }
+  .hero__core { background: linear-gradient(180deg, #0b1437, #14257a); }
+  .hero__core h1 { font-size: 2.2rem; }
+  .portrait { width: 140px; }
+  .hero__world, .hero[data-focus] .hero__world { min-height: 300px; }
+  .section { padding: 56px 0; }
+  .wrap { width: min(1120px, 100% - 32px); }
+  .display { font-size: clamp(1.6rem, 7vw, 2.1rem); }
+  .tabs { gap: 8px; }
+  .tab { flex: 1 1 100%; justify-content: center; min-height: 48px; }
+  .venture { padding: 18px; }
+  .venture__media { min-height: 200px; padding: 14px; }
+  .venture__media img { max-height: 240px; }
+  .actions .btn { flex: 1 1 100%; justify-content: center; min-height: 48px; }
+  .numbers__row { gap: 12px; }
+  .numbers__row .num:last-child { grid-column: 1 / -1; }
+  .num { padding: 16px 8px; }
+  .timeline li.reveal:nth-child(n) { transform: translateY(22px); }
+  .timeline li.reveal.is-in { transform: none; }
+  .timeline li > div { padding: 14px 16px; }
+  .cred { padding: 22px 12px; }
+  .connect__box { border-radius: 24px; }
+  .c-card { min-height: 108px; justify-content: center; }
+  .fab { display: none; }
+  .footer { padding-bottom: 28px; }
+  .mbar {
+    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 10px; right: 10px; z-index: 55;
+    bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 22px;
+    background: rgba(11, 20, 55, 0.88); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(242, 214, 138, 0.4); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+  }
+  .mbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; border-radius: 16px; color: #fff; font-size: 0.7rem; font-weight: 600; }
+  .mbar a i { font-size: 1.1rem; color: #f2d68a; }
+  .mbar a:active { background: rgba(217, 169, 59, 0.22); }
+}
+@media (max-width: 360px) {
+  .hero__core h1 { font-size: 1.9rem; }
+  .numbers__row { grid-template-columns: 1fr 1fr; }
+}
+/* touch devices: no sticky hover effects */
+@media (hover: none) {
+  .cred:hover, .c-card:hover, .num.is-in:hover, .timeline li:hover > div, .venture:hover .venture__media, .btn:hover, .tab:hover { transform: none; }
+  .hero__world:hover .hero__bg { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .cred::after, .timeline::before { animation: none; }
+}
